@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # 应用服务
+  aerator-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aerator-detector
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./videos:/app/videos
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - aerator-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+
+networks:
+  aerator-network:
+    driver: bridge

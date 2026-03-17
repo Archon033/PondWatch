@@ -1,0 +1,94 @@
+# 项目进度
+
+## 当前状态
+- 已完成首轮目录卫生整理：补齐 `models/`、`uploads/`、`docs/reports/`、`scripts/tests/`
+- 已迁移根目录模型、检测视频、论文 PDF、部分 docs 与测试脚本到标准目录
+- 已完成运行 / API 配置壳清理，仅保留极简 API 主链所需的目录常量与环境变量入口
+- 已收口 `/api/models` 到标准模型目录解析逻辑
+- 已完成同步检测 API `POST /api/detections` 的本轮硬化与线程池化
+- 当前主目标已切换为“只保留核心算法 + 极简 API”，主入口保留 `scripts/run_web.py`
+- 当前极简 API 保留面为：`/api/detections`、`/api/models`、`/api/models/switch`、`/health`
+- 已从主控制器中移除旧监控/配置/历史/告警/视频流/metrics/静态页面挂载逻辑
+- `scripts/run_web.py` 已改为纯 API 启动入口，不再启动后台监控线程
+- `src/services/detection_execution_service.py` 已收口为纯同步检测执行链，移除监控循环主链依赖
+- `src/di_container.py` 已扩展为极简 API 专用依赖容器，负责注入 detection execution / model registry / detection input / health check services
+- 已完成 controller 边界薄化，模型解析、输入准备、health checks 已从 controller 下沉到 services
+- 已完成物理删除阶段：运行 / API 配置壳、旧 detector/database/metrics 链路、监控残留、旧前端静态资源、历史兼容脚本与训练链已移除
+- 已继续删除非主链告警 / 断路器 / 数据库模型残留、实验脚本与过期归档部署文档
+- 已清理仓库内 `__pycache__/` 与 `*.pyc` 生成产物
+- 已物理删除 `aerator_cv/` 非主链历史算法 / 实验模块与对应旧测试，保留集合进一步收口到当前检测执行链所需模块
+- 已同步清理 benchmark / compose 历史残留，性能说明仅保留 RF-KLT + EWMA 主链口径
+- 项目依赖已安装，目标回归测试已全部通过
+
+## 已完成
+- `src/services/detection_input_service.py` / `src/services/model_registry_service.py`：改为在服务层直接解析项目根目录，移除对配置加载模块依赖
+- 已物理删除运行 / API 配置壳：`aerator_cv/config_loader.py`、`aerator_cv/config_helper.py`、`aerator_cv/config_schema.py`、`config.yaml`、`configs/run.yaml`、`configs/api.yaml`
+- 已物理删除配置壳测试：`tests/test_config_loader.py`、`tests/test_config_schema.py`
+- `tests/test_api_controller.py`：新增模型目录环境变量场景测试
+- `src/controllers/api_controller.py`：模型列表改为读取 `AERATOR_MODELS_DIR` 或 `models/`
+- `Dockerfile`：默认启动命令已对齐 `scripts/run_web.py --host/--port`
+- `docker-compose.yml` / `.env.example`：已移除旧 `VIDEO_SOURCE`、`MODEL_PATH`、`LOG_LEVEL` 等非主链环境变量残留，仅保留极简 API 当前所需说明
+- `.gitignore`：改为忽略目录内容但保留占位文件
+- `README.md`：已收口为极简 API 主入口说明
+- `src/services/detection_execution_service.py`：新增统一检测执行服务，封装同步检测链
+- `src/di_container.py`：新增 detection execution service 注入，并在本轮收口为极简依赖容器
+- `src/controllers/api_controller.py`：新增 `POST /api/detections`、上传保存、路径白名单、模型目录约束
+- `src/controllers/api_controller.py`：已继续薄化为 HTTP 边界层
+  - `/api/models`、`/api/models/switch` 通过 `ModelRegistryService` 处理
+  - `/api/detections` 通过 `DetectionInputService` 准备输入并保持线程池执行硬化
+  - `/health` 通过 `HealthCheckService` 构造响应
+  - `DetectionExecutionError` 仍映射为 `422`
+  - 未预期异常仍记录日志并返回脱敏 `500`
+- `src/services/model_registry_service.py`：新增模型目录解析、模型列表、模型路径校验
+- `src/services/detection_input_service.py`：新增 `source_path` 校验、上传保存、输入标准化
+- `src/services/health_check_service.py`：新增轻量健康检查结果构造
+- `scripts/run_web.py`：已改为极简 API 入口壳，不再依赖后台监控线程
+- `requirements.txt`：已补齐 `fastapi`、`uvicorn`、`python-multipart`、`pytest-cov`
+- `tests/conftest.py`：新增 `anyio_backend="asyncio"`，更新 mock container 以适配新的 service 边界，并为缺失 `pytest-benchmark` 的环境提供 `benchmark` fallback
+- `tests/test_api_controller.py` / `tests/test_api_errors.py` / `tests/test_health_check.py` / `tests/test_detection_execution_service.py`：继续保持极简 API 主链回归
+- `tests/unit/test_dependency_injection.py`：已扩展到新的极简 DI 容器断言
+- `tests/unit/test_health_check_service.py` / `tests/unit/test_model_registry_service.py` / `tests/unit/test_detection_input_service.py`：新增 service 层单测
+- 已删除旧测试与 fixtures：detector/database/metrics 相关测试、`tests/fixtures/api_fixtures.py`
+- `docs/guides/README.md` / `docs/setup/README.md`：已改为极简 API 主说明 + 精简历史说明
+- 已物理删除历史兼容脚本与训练链：`scripts/run.py`、`scripts/run_with_config.py`、`scripts/train.py`、`configs/train.yaml`
+- 已物理删除训练专用模块与对应旧测试/文档：训练教程、训练配置测试、模型版本管理测试、训练辅助模块文档
+- `docker-compose.yml`：已移除 Prometheus / Grafana 监控栈
+- 已物理删除旧残留模块与测试：`src/services/alert_notifier.py`、`src/services/circuit_breaker.py`、`src/models/model_registry.py`、`tests/test_alert_notifier.py`、`tests/test_circuit_breaker.py`、`tests/test_model_registry.py`
+- 已物理删除实验脚本与过期扩展文档：`scripts/tests/test_optical_flow_params.py`、告警配置、数据库配置、Docker 部署、环境配置等旧说明文档
+- 已清理仓库生成产物：递归删除 `__pycache__/` 与 `*.pyc`
+- `docs/setup/README.md`：已移除失效归档部署文档索引
+- 非核心历史文档已完成清理；失效训练/检测/调优/部署扩展文档已继续物理删除，不再保留对应归档副本
+- 已物理删除 `aerator_cv/` 非主链模块：`features.py`、`independent_modeling.py`、`model_validator.py`、`motion_compensation.py`、`periodic_detection.py`、`retry.py`、`roi_tracker.py`、`statistics.py`、`visualize.py`、`preprocess.py`、`lowlight_enhancement.py`、`multi_aerator.py`
+- 已物理删除对应旧测试 / 样例配置：`tests/test_model_validator.py`、`tests/test_retry.py`、`tests/test_motion_compensation.py`、`config.yaml.example`
+- `aerator_cv/__init__.py`：已移除 `multi_aerator` 包级导出残留
+- `aerator_cv/config.py`：已删除未被主链使用的 `PreprocessConfig`、`StateDetectorConfig`、`RuntimeConfig`、`MultiAeratorConfig`
+- `tests/test_algorithm_optimizations.py`：已删除 `preprocess` 相关旧测试残留
+- `tests/benchmarks/test_performance.py` / `tests/benchmarks/README.md`：已收口为 RF-KLT + EWMA benchmark，并修正有状态 benchmark 造成的测量漂移
+- `tests/benchmarks/test_performance.py` / `tests/benchmarks/test_load.py`：已补齐脚本直跑时对可选 `pytest-benchmark` 的兼容处理
+- `src/controllers/api_controller.py`：已补充上传分支中的 `UploadFile` 非空收窄，消除收尾阶段类型检查歧义
+- `docker-compose.yml`：已移除注释掉的 PostgreSQL 历史模板
+- 目标回归已通过：
+  - `tests/test_api_controller.py`
+  - `tests/test_api_errors.py`
+  - `tests/test_detection_execution_service.py`
+  - `tests/test_health_check.py`
+  - `tests/unit/test_dependency_injection.py`
+  - `tests/unit/test_detection_input_service.py`
+  - `tests/unit/test_model_registry_service.py`
+  - `tests/unit/test_health_check_service.py`
+
+## 待办
+- [x] 已删除未挂载且引用已移除端点的旧前端静态资源目录：`public/`
+- [x] 已删除历史兼容脚本：`scripts/run.py`、`scripts/run_with_config.py`、`scripts/train.py`
+- [x] 已彻底移除训练链与对应配置/文档主链引用，并继续删除失效训练归档文档
+- [x] 已删除剩余运行 / API 配置壳与对应测试
+- [x] 已删除非主链告警 / 断路器 / 数据库模型残留与对应旧测试
+- [x] 已删除实验脚本与过期归档部署文档
+- [x] 已清理仓库内 `__pycache__/` 与 `*.pyc` 生成产物
+- [x] 已删除 `aerator_cv/` 非主链历史算法 / 实验模块、对应旧测试与样例配置
+
+## 风险与说明
+- 当前 API 响应格式保持现状，未改成统一 envelope
+- 本轮已物理删除运行 / API 配置壳、旧 detector/database/metrics 链路、监控栈、未挂载旧前端静态资源、历史兼容脚本、训练链以及 `aerator_cv/` 非主链历史算法模块；仓库当前主链仅保留极简 API 与核心推理算法
+- `tests/benchmarks/*` 依赖可选 `pytest-benchmark` 插件，当前未纳入主链 66 项回归准入
+- 历史扩展文档已大幅清理，不再作为当前推荐流程的一部分
