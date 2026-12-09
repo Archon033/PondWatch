@@ -1,6 +1,6 @@
-# Aerator State Detection API
+# PondWatch
 
-> Recognising whether a paddle-wheel aerator is running, from the surveillance footage a fish farm already has. Classic computer vision: **RF-KLT + EWMA + SVM** — no deep learning, no new hardware.
+> Aerator state detection for fish farms: tell whether a paddle-wheel aerator is running from the surveillance footage you already have. RF-KLT + EWMA + SVM, no deep learning, no new hardware.
 
 English | [中文](README.zh-CN.md)
 

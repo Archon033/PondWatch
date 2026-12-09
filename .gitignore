@@ -81,3 +81,6 @@ htmlcov/
 
 # legacy 原型里的视频样例帧（9MB，仅本地留档）
 legacy_prototypes/样例帧_*.png
+
+# 个人面试准备笔记，不入库
+*讲稿*.md
