@@ -78,3 +78,6 @@ uploads/*
 .coverage
 htmlcov/
 .pytest_cache/
+
+# legacy 原型里的视频样例帧（9MB，仅本地留档）
+legacy_prototypes/样例帧_*.png

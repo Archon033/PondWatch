@@ -310,3 +310,10 @@ pytest tests/benchmarks/test_performance.py tests/benchmarks/test_load.py
 3. 通过 `/api/detections` 调用同步检测
 
 **最后更新**：2026-03-17
+
+## 附：legacy_prototypes（历史原型，不属于工程主线）
+
+- 论文b.py（AeratorExpertSystem）、a.py（PaperExpertSystem）、bubble.py（AeratorMonitor）、bubble.spec
+  —— 最早照论文 3.2.3 节（RF-KLT 参考帧 + EWMA 平滑）手写的三个原型，工程版才是 aerator_cv/ 与 src/。
+- 样例帧_开启状态.png / 样例帧_另一帧.png —— 增氧机视频截图（2026-01-06 鱼塘，已加入 .gitignore，不进仓库）。
+- state_project_snapshot/ —— 另一个并行版本（aerator_state_project）的源码快照，模块划分与主线不同（含 object_region.py / dataset.py / visualize.py），仅作对照留档。
