@@ -239,3 +239,7 @@ So the repository can be archived and built upon as-is, but you must supply mode
 ## Legacy prototypes
 
 `legacy_prototypes/` holds the earliest, hand-written attempts at the paper before the engineering version existed: `论文b.py` (`AeratorExpertSystem`, annotated with section 3.2.3 RF-KLT / EWMA parameters), `a.py` (`PaperExpertSystem`), `bubble.py` (`AeratorMonitor`), plus `state_project_snapshot/` — a parallel implementation with a different module split (`object_region.py`, `dataset.py`, `visualize.py`). None of it is on the main path; it is kept for reference only.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
