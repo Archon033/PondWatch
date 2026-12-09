@@ -47,7 +47,7 @@
 ## 项目结构
 
 ```text
-aerator-anomaly-cv/
+PondWatch/
 ├─ README.md
 ├─ PROGRESS.md
 ├─ requirements.txt

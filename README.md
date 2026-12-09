@@ -45,7 +45,7 @@ Interactive docs: Swagger UI at `/docs`, OpenAPI JSON at `/openapi.json`.
 ## Repository layout
 
 ```text
-aerator-anomaly-cv/
+PondWatch/
 ├─ README.md / README.zh-CN.md
 ├─ PROGRESS.md
 ├─ requirements.txt
