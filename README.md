@@ -2,7 +2,7 @@
 
 > Recognising whether a paddle-wheel aerator is running, from the surveillance footage a fish farm already has. Classic computer vision: **RF-KLT + EWMA + SVM** — no deep learning, no new hardware.
 
-[中文](README.zh-CN.md) | English
+English | [中文](README.zh-CN.md)
 
 ## Paper
 
