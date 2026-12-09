@@ -2,6 +2,24 @@
 
 基于 **RF-KLT + EWMA + SVM** 的增氧机状态识别项目。
 
+## 论文来源
+
+本项目是该论文方法的工程实现（方法论来自原论文，代码为在本仓库下的独立实现与大幅改造）：
+
+- **Real time expert system for anomaly detection of aerators based on computer vision technology and existing surveillance cameras**
+- Yeqi Liu, Yingyi Chen, Huihui Yu, Xiaomin Fang, Chuanyang Gong (2018)
+- arXiv:1810.04108 — <https://arxiv.org/abs/1810.04108>
+
+论文方法与本仓库模块的对应关系：
+
+| 论文中的模块 | 本仓库实现 |
+| --- | --- |
+| 目标区域检测（region proposal 思路） | `aerator_cv/corner_distribution.py`、`corner_quality.py` |
+| RF-KLT 运动特征提取（固定参考帧 + KLT 光流） | `aerator_cv/rf_klt.py` |
+| 时序特征构建 | `aerator_cv/ewma.py` → `build_2d_features()` |
+| 判决与鲁棒性处理 | `aerator_cv/adaptive_threshold.py`、`background_suppression.py` |
+
+
 当前仓库已经收口为 **核心算法 + 极简 HTTP API** 的最终交付形态，主入口为 `scripts/run_web.py`。
 
 ## 当前保留范围
